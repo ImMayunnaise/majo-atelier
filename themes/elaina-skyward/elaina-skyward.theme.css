@@ -1,8 +1,8 @@
 /**
  * @name Elaina - Skyward
- * @description Elaina on her broom above a snowy valley, with her hair and cape in the wind, falling snow, drifting mist, gusts, birds and a mouse parallax. The light and the weather follow the real time of day: calm at dawn, snow by day, a storm in the afternoon. Wallpaper by 夜莺Night (Wallpaper Engine), art by あずーる Azure, shared with 夜莺Night's permission.
+ * @description Elaina on her broom above a snowy valley, with her hair and cape in the wind, falling snow, drifting mist, gusts, birds and a mouse parallax, in the Nunito font. The light and the weather follow the real time of day: calm at dawn, snow by day, a storm in the afternoon. Wallpaper by 夜莺Night (Wallpaper Engine), art by あずーる Azure, shared with 夜莺Night's permission.
  * @author Mayu
- * @version 2.1.1
+ * @version 2.2.0
  * @param brightness number 1 0.3..1.3 Brightness of the picture
  * @param chat_shade number 0.45 0..0.95 Frosted glass behind the chat
  * @param side_shade number 0.62 0..0.95 Frosted glass behind the channel and member lists
@@ -451,12 +451,58 @@
     background: color-mix(in hsl, var(--param-accent) 95%, transparent);
 }
 
-/* Fonts without a plugin: Discord's own families stand for installed ones.
-   Left out on their own if the font isn't installed (the font-changer
-   plugin wins if you use it). */
+/* Fonts: Nunito (SIL Open Font License, see fonts/OFL.txt) stands for
+   Discord's font, shipped with the theme: rounded and soft, with real italics
+   and bold for markdown. The font-changer plugin wins if you use it.
+   Code keeps JetBrains Mono when it is installed. */
 @font-face {
     font-family: "gg sans";
-    src: local("Zen Maru Gothic");
+    src: url("fonts/Nunito-Regular.ttf");
+}
+
+@font-face {
+    font-family: "gg sans";
+    src: url("fonts/Nunito-Italic.ttf");
+}
+
+@font-face {
+    font-family: "gg sans";
+    src: url("fonts/Nunito-Medium.ttf");
+}
+
+@font-face {
+    font-family: "gg sans";
+    src: url("fonts/Nunito-MediumItalic.ttf");
+}
+
+@font-face {
+    font-family: "gg sans";
+    src: url("fonts/Nunito-SemiBold.ttf");
+}
+
+@font-face {
+    font-family: "gg sans";
+    src: url("fonts/Nunito-SemiBoldItalic.ttf");
+}
+
+@font-face {
+    font-family: "gg sans";
+    src: url("fonts/Nunito-Bold.ttf");
+}
+
+@font-face {
+    font-family: "gg sans";
+    src: url("fonts/Nunito-BoldItalic.ttf");
+}
+
+@font-face {
+    font-family: "gg sans";
+    src: url("fonts/Nunito-ExtraBold.ttf");
+}
+
+@font-face {
+    font-family: "gg sans";
+    src: url("fonts/Nunito-ExtraBoldItalic.ttf");
 }
 
 @font-face {

@@ -98,6 +98,9 @@ Themes imported as a ZIP don't update themselves: import the link again for a ne
 Optional: with [Elaina Sky](elaina-sky), its message effects come only from the server you have
 open (set the theme's **New messages** to *server*).
 
+It ships the [Nunito](https://github.com/googlefonts/nunito) font (SIL Open Font License) in place of
+Discord's font, with real bold and italics.
+
 Wallpaper by [夜莺Night](https://steamcommunity.com/sharedfiles/filedetails/?id=3302695207)
 (Wallpaper Engine), art by あずーる Azure, shared here with 夜莺Night's permission.
 
