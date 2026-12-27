@@ -449,6 +449,10 @@ struct Page {
    opened:   bool,
    /// The members listed on the right, for clicks on their rows.
    shown:    Vec<u64>,
+   /// On desktop, the role buttons on the left and the details on the right,
+   /// so picking a role only changes those and the list keeps its scroll.
+   buttons:  Vec<Node>,
+   right:    Option<Node>,
    data:     Data,
 }
 
@@ -598,16 +602,50 @@ fn roles_view(page: &mut Page) -> Option<Node> {
    }
    let panes = Node::create_panes(0, 260, 520).ok()?;
    let list = column(Space::None)?;
+   page.buttons.clear();
    for (i, role) in page.data.roles.iter().enumerate() {
       if let Some(b) = role_button(i, &page.data, role, i == page.selected) {
          list.insert(&b, None);
+         page.buttons.push(b);
       }
    }
    panes.insert(&list, None);
-   if let Some(detail) = role_detail(page) {
-      panes.insert(&detail, None);
+   page.right = role_detail(page);
+   if let Some(detail) = &page.right {
+      panes.insert(detail, None);
    }
    Some(panes)
+}
+
+/// Shows another role, or another tab of the same one. On desktop only the
+/// highlighted button and the right pane change, so the role list stays
+/// scrolled where it was; elsewhere the page is drawn again.
+fn show_role(page: &mut Page, index: usize) {
+   let old = page.selected;
+   page.selected = index;
+   page.opened = true;
+   if phone() || page.main != Main::Roles || page.right.is_none() {
+      redraw(page);
+      return;
+   }
+   for (i, active) in [(old, false), (index, true)] {
+      if let (Some(button), Some(role)) = (page.buttons.get(i), page.data.roles.get(i)) {
+         let _ = button.update(&Component::Button(Button {
+            label: page.data.label(role),
+            icon: None,
+            style: ButtonStyle::Ghost,
+            active,
+            disabled: false,
+         }));
+      }
+   }
+   if let Some(old) = page.right.take() {
+      page.body.remove(&old);
+   }
+   page.right = role_detail(page);
+   if let Some(detail) = &page.right {
+      page.body.insert(detail, None);
+   }
 }
 
 fn risky_view(data: &Data) -> Option<Node> {
@@ -658,6 +696,8 @@ fn risky_view(data: &Data) -> Option<Node> {
 }
 
 fn redraw(page: &mut Page) {
+   page.buttons.clear();
+   page.right = None;
    let body = match page.main {
       Main::Roles => roles_view(page),
       Main::Risky => risky_view(&page.data),
@@ -761,6 +801,8 @@ fn open(data: Data) -> Result<(), String> {
       selected: 0,
       opened: false,
       shown: Vec::new(),
+      buttons: Vec::new(),
+      right: None,
       data,
    };
    redraw(&mut page);
@@ -826,7 +868,7 @@ struct ServerRoles;
 #[sunbird_sdk::plugin(
    grants: [gateway, discord_read],
    description: "Right click a server (on a phone, hold a message in it): every role, its permissions and members, and the roles with risky permissions",
-   version: "1.1.1",
+   version: "1.1.2",
    author: "Mayu",
 )]
 impl Plugin for ServerRoles {
@@ -881,7 +923,8 @@ impl Plugin for ServerRoles {
          }),
          (ROLE_TABS, Event::Input(value)) => with_page(|page| {
             page.detail = if value == "members" { Detail::Members } else { Detail::Permissions };
-            redraw(page);
+            let selected = page.selected;
+            show_role(page, selected);
          }),
          (COPY, Event::Press) => {
             PAGE.with_borrow(|page| {
@@ -900,9 +943,7 @@ impl Plugin for ServerRoles {
          (tag, Event::Press) if (ROLE..MEMBER).contains(&tag) => with_page(|page| {
             let index = (tag - ROLE) as usize;
             if index < page.data.roles.len() {
-               page.selected = index;
-               page.opened = true;
-               redraw(page);
+               show_role(page, index);
             }
          }),
          _ => {},
