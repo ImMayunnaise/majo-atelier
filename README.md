@@ -1,7 +1,7 @@
 # Majo Atelier
 
 Mayu's plugins and themes for [Sunbird](https://sunbird.tools), the client mod for Discord Phoenix.
-They need Sunbird 0.8.6 or newer.
+They need Sunbird 0.8.6 or newer, and 0.8.9 for the newest ones.
 
 | Plugin | What it does | Kind | Works on |
 |---|---|---|---|
@@ -9,9 +9,16 @@ They need Sunbird 0.8.6 or newer.
 | [Timezones](timezones) | Give someone a timezone: their local time shows next to their name | `.js` | 🖥️ PC · 📱 Phone |
 | [Text Moods](text-moods) | Talk in a mood: UwU, Shy, Neko, Tsundere, Yandere or Mommy, in French or English | `.js` | 🖥️ PC · 📱 Phone |
 | [Elaina Sky](elaina-sky) | For the Elaina themes: Ashen Wanderer's accent follows the sky, Skyward's message effects follow the server you're in | `.js` | 🖥️ PC |
+| [Friends Since](friends-since) | Since when you and someone are friends, or since when a friend request is waiting | `.js` | 🖥️ PC · 📱 Phone |
+| [Owner Crown](owner-crown) | A crown next to the server owner's name, in messages and in the member list | `.js` | 🖥️ PC · 📱 Phone |
+| [Jump To Top](jump-to-top) | A header button, and `/top`, linking to the very first message of the channel | `.js` | 🖥️ PC · 📱 Phone |
+| [Cancel Friend Request](cancel-friend-request) | Right click someone to cancel the friend request you sent them | `.js` | 🖥️ PC |
+| [Ghosted](ghosted) | A little ghost next to DMs you haven't answered, or that haven't answered you | `.js` | 🖥️ PC · 📱 Phone |
+| [Message Link Embeds](message-link-embeds) | A preview under links to Discord messages: who wrote it and what it says | `.js` | 🖥️ PC · 📱 Phone |
+| [Duplicate Category](duplicate-category) | Right click a category to copy it with its channels, settings and permissions | `.js` | 🖥️ PC |
 
 On a phone, the right click menus don't exist: Server Roles and Timezones are in the menu you get
-by holding a message instead.
+by holding a message instead, and Friends Since is on the person's profile.
 
 ## Preview
 
