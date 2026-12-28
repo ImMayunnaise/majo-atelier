@@ -1,8 +1,10 @@
 // @description A button in the channel header, and /top, that gives you a link to the very first message of the channel
-// @version 1.0.1
+// @version 1.0.2
 // @author Mayu
-// @permissions discord-read
+// @permissions discord-read messages
 // @min-sunbird 0.8.9
+
+const PHONE = phoenix.platform === "android" || phoenix.platform === "ios";
 
 /** @param {Phoenix.UiContext} ctx */
 async function jump(ctx) {
@@ -29,7 +31,13 @@ async function jump(ctx) {
     const guild = phoenix.here?.().guildId ?? "@me";
     const seconds = Math.floor(new Date(first.timestamp).getTime() / 1000);
     const who = first.author?.global_name || first.author?.username || "someone";
-    ctx.reply(`⬆️ [Jump to the first message](https://discord.com/channels/${guild}/${channel}/${first.id}), by ${who} <t:${seconds}:D>`);
+    const text = `⬆️ [Jump to the first message](https://discord.com/channels/${guild}/${channel}/${first.id}), by ${who} <t:${seconds}:D>`;
+    if (PHONE) {
+      ctx.reply(text);
+    } else {
+      // On PC a reply is only a toast, where the link can't be clicked: a message only you see instead.
+      phoenix.messages.addLocal(channel, text, { author: "Jump To Top", guildId: guild === "@me" ? undefined : guild });
+    }
   } catch (err) {
     phoenix.log.error("jump:", err);
     phoenix.ui.toast("Couldn't find the first message");

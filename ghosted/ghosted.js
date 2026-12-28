@@ -1,5 +1,5 @@
 // @description A little ghost next to people in your DMs: you haven't answered their last message, or they haven't answered yours
-// @version 1.0.1
+// @version 1.1.0
 // @author Mayu
 // @permissions gateway discord-read
 // @min-sunbird 0.8.9
@@ -24,6 +24,14 @@ const settings = phoenix.settings.define({
     title: "Wait before showing it",
     options: [{ value: "0", label: "Right away" }, { value: "1", label: "1 hour" }, { value: "6", label: "6 hours" }, { value: "12", label: "12 hours" }, { value: "24", label: "1 day" }, { value: "48", label: "2 days" }, { value: "72", label: "3 days" }],
     default: "12",
+    onChange: () => redraw(),
+  },
+  forget: {
+    type: "select",
+    title: "Forget conversations older than",
+    description: "A chat that ended weeks ago isn't ghosting anymore",
+    options: [{ value: "3", label: "3 days" }, { value: "7", label: "1 week" }, { value: "14", label: "2 weeks" }, { value: "30", label: "1 month" }, { value: "0", label: "Never" }],
+    default: "7",
     onChange: () => redraw(),
   },
   dms: {
@@ -57,7 +65,10 @@ const madeAt = (id) => Number((BigInt(id) >> 22n) + 1420070400000n);
 function ghostFor(userId) {
   const dm = dms.get(userId);
   if (!dm || !me) return null;
-  if (Date.now() - madeAt(dm.lastId) < Number(settings.hours) * 3_600_000) return null;
+  const age = Date.now() - madeAt(dm.lastId);
+  if (age < Number(settings.hours) * 3_600_000) return null;
+  const forget = Number(settings.forget);
+  if (forget && age > forget * 86_400_000) return null;
   if (dm.by === userId && settings.mine) {
     return { text: "👻", color: PALE, icons: [{ svg: GHOST, color: PALE }] };
   }

@@ -9,7 +9,6 @@ They need Sunbird 0.8.6 or newer, and 0.8.9 for the newest ones.
 | [Timezones](timezones) | Give someone a timezone: their local time shows next to their name | `.js` | 🖥️ PC · 📱 Phone |
 | [Text Moods](text-moods) | Talk in a mood: UwU, Shy, Neko, Tsundere, Yandere or Mommy, in French or English | `.js` | 🖥️ PC · 📱 Phone |
 | [Elaina Sky](elaina-sky) | For the Elaina themes: Ashen Wanderer's accent follows the sky, Skyward's message effects follow the server you're in | `.js` | 🖥️ PC |
-| [Friends Since](friends-since) | Right click someone: since when you're friends, or since when a friend request is waiting | `.js` | 🖥️ PC |
 | [Owner Crown](owner-crown) | A crown next to the server owner's name, in messages and in the member list | `.js` | 🖥️ PC · 📱 Phone |
 | [Jump To Top](jump-to-top) | A header button, and `/top`, linking to the very first message of the channel | `.js` | 🖥️ PC · 📱 Phone |
 | [Cancel Friend Request](cancel-friend-request) | Right click someone to cancel the friend request you sent them | `.js` | 🖥️ PC |
