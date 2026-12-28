@@ -1,5 +1,5 @@
 // @description When someone posts a link to a Discord message, shows that message under it like a forward: who wrote it, its text, its picture, its files and its embeds
-// @version 1.1.1
+// @version 1.2.0
 // @author Mayu
 // @permissions gateway discord
 // @min-sunbird 0.8.9
@@ -44,6 +44,8 @@ const pad = (/** @type {string} */ id) => id.padStart(20, "0");
 const found = new Map();
 /** Lookups on their way, so one message is asked for once. @type {Map<string, Promise<Phoenix.Message | null>>} */
 const asking = new Map();
+/** Messages with links that just came through the gateway, by id. @type {Map<string, Phoenix.Message>} */
+const recent = new Map();
 /** Our own requests, which our response hook leaves alone. */
 const ours = new Set();
 
@@ -93,6 +95,9 @@ function linksIn(m) {
   }
   return out;
 }
+
+/** A message that is nothing but links: Discord draws those as its own chip and shows no embeds. @param {Phoenix.Message} m */
+const onlyLinks = (m) => !(m.content ?? "").replace(LINK, "").trim();
 
 const IMAGE = /\.(png|jpe?g|gif|webp|avif)$/i;
 
@@ -166,7 +171,7 @@ function copyEmbed(e, id, i) {
 /** `m` with the previews of the messages it links, if they are all known by now. @template {Phoenix.Message} M @param {M} m @returns {M | null} */
 function withPreviews(m) {
   const links = linksIn(m);
-  if (!links.length) return null;
+  if (!links.length || onlyLinks(m)) return null;
   const extra = [];
   for (const l of links) {
     if (!found.has(l.id)) return null;
@@ -190,6 +195,8 @@ async function previewLater(m) {
 const live = {
   before(m) {
     if (!linksIn(m).length) return;
+    recent.set(m.id, m);
+    if (recent.size > 200) recent.delete(recent.keys().next().value ?? "");
     const done = withPreviews(m);
     if (done) return done;
     previewLater(m).catch((err) => phoenix.log.warn("preview:", err));
@@ -218,29 +225,73 @@ phoenix.discord.onResponse({ method: "GET", pathPrefix: "/channels/", pathSuffix
   return changed ? { body: out } : undefined;
 });
 
-// Messages Phoenix drew from its own cache came through neither path above. They still get drawn,
-// so each one with a link is looked at once and handed to the client again with its previews.
+/** The preview as text, for under a message that is only a link. @param {Phoenix.Message} t */
+function textPreview(t) {
+  const who = t.author?.global_name || t.author?.username || "someone";
+  const max = Number(settings.length);
+  const content = t.content ?? "";
+  const body = content.length > max ? content.slice(0, max - 1) + "…" : content;
+  const seconds = Math.floor(new Date(t.timestamp).getTime() / 1000);
+  const lines = [`**${who}** · <t:${seconds}:R>`];
+  if (body) lines.push(...body.split("\n"));
+  for (const f of (t.attachments ?? []).slice(0, 5)) lines.push(`📎 [${f.filename}](${f.url})`);
+  for (const e of (settings.embeds ? t.embeds ?? [] : []).slice(0, 2)) {
+    const what = e.title || e.provider?.name || e.url;
+    if (what) lines.push(`🔗 ${e.url ? `[${what}](${e.url})` : what}`);
+  }
+  return lines.map((l) => `> ${l}`).join("\n");
+}
+
+/** The message under which an accessory is drawn: Sunbird gives only its id. @param {string} id */
+async function messageById(id) {
+  const known = recent.get(id);
+  if (known) return known;
+  // A new message can be drawn a moment before Phoenix keeps it.
+  for (let tries = 0; tries < 4; tries++) {
+    try {
+      const rows = await phoenix.stores.sql(
+        "SELECT CAST(v AS TEXT) AS v FROM messages WHERE k = (SELECT k FROM messages WHERE k GLOB '*:' || ? LIMIT 1)",
+        pad(id),
+      );
+      if (rows[0]?.v) return /** @type {Phoenix.GatewayMessage} */ (JSON.parse(String(rows[0].v)));
+    } catch (err) {
+      phoenix.log.debug("cached:", err);
+      return null;
+    }
+    await phoenix.sleep(500);
+  }
+  return null;
+}
+
+const PHONE = phoenix.platform === "android" || phoenix.platform === "ios";
+
+// Under each message with a link: a text preview when the message is only that link, and for
+// messages Phoenix drew from its own cache, a nudge so they get their embeds too.
 const seen = new Set();
 phoenix.ui.addMessageAccessory({
   placement: "content",
   async render(ctx) {
-    if (seen.has(ctx.messageId)) return null;
-    seen.add(ctx.messageId);
-    try {
-      const rows = await phoenix.stores.sql(
-        "SELECT CAST(v AS TEXT) AS v FROM messages WHERE k = (SELECT k FROM messages WHERE k GLOB '*:' || ? LIMIT 1)",
-        pad(ctx.messageId),
-      );
-      if (!rows[0]?.v) return null;
-      /** @type {Phoenix.GatewayMessage} */
-      const m = JSON.parse(String(rows[0].v));
-      if (!linksIn(m).length || (m.embeds ?? []).some((e) => String(e.url ?? "").includes(MARK))) return null;
-      const here = phoenix.here?.();
-      if (!m.guild_id && here?.channelId === m.channel_id && here.guildId) m.guild_id = here.guildId;
-      await previewLater(m);
-    } catch (err) {
-      phoenix.log.debug("cached:", err);
+    const m = /** @type {Phoenix.GatewayMessage | null} */ (ctx.message ?? (await messageById(ctx.messageId)));
+    if (!m) return null;
+    const links = linksIn(m);
+    if (!links.length) return null;
+    if (onlyLinks(m)) {
+      const shown = [];
+      for (const l of links) {
+        const t = await lookUp(l.channel, l.id);
+        if (t) shown.push(textPreview(t));
+      }
+      if (!shown.length) return null;
+      const text = shown.join("\n");
+      return PHONE
+        ? { text: text.replace(/<t:(\d+):R>/g, (_, sec) => new Date(Number(sec) * 1000).toISOString().slice(0, 10)).replace(/^> /gm, "").replace(/\*\*/g, "").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1"), color: 0xff9aa4b5 }
+        : { text, color: 0xff9aa4b5, markup: true };
     }
+    if (seen.has(m.id) || (m.embeds ?? []).some((e) => String(e.url ?? "").includes(MARK))) return null;
+    seen.add(m.id);
+    const here = phoenix.here?.();
+    if (!m.guild_id && here?.channelId === m.channel_id && here.guildId) m.guild_id = here.guildId;
+    await previewLater(m).catch((err) => phoenix.log.debug("cached:", err));
     return null;
   },
 });
