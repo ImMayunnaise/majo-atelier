@@ -1,7 +1,7 @@
 // @description When someone posts a link to a Discord message, shows that message under it like a forward: who wrote it, its text, its picture, its files and its embeds
-// @version 1.2.0
+// @version 1.3.0
 // @author Mayu
-// @permissions gateway discord
+// @permissions gateway discord http
 // @min-sunbird 0.8.9
 
 const settings = phoenix.settings.define({
@@ -293,5 +293,58 @@ phoenix.ui.addMessageAccessory({
     if (!m.guild_id && here?.channelId === m.channel_id && here.guildId) m.guild_id = here.guildId;
     await previewLater(m).catch((err) => phoenix.log.debug("cached:", err));
     return null;
+  },
+});
+
+/** Every link the previews of `m` show: its files, its text's links and its embeds. @param {Phoenix.Message} m */
+async function previewLinks(m) {
+  /** @type {{ label: string, url: string }[]} */
+  const out = [];
+  const add = (/** @type {string} */ label, /** @type {string | undefined} */ url) => {
+    if (url && /^https?:\/\//.test(url) && !url.includes(MARK) && !out.some((o) => o.url === url)) {
+      out.push({ label: label.length > 60 ? label.slice(0, 59) + "…" : label, url });
+    }
+  };
+  for (const l of linksIn(m)) {
+    const t = await lookUp(l.channel, l.id);
+    if (!t) continue;
+    for (const f of t.attachments ?? []) add(`📎 ${f.filename}`, f.url);
+    for (const [url] of (t.content ?? "").matchAll(/https?:\/\/[^\s<>()]+/g)) add(`🔗 ${url}`, url);
+    for (const e of t.embeds ?? []) add(`🔗 ${e.title || e.provider?.name || e.url}`, e.url);
+  }
+  return out;
+}
+
+phoenix.ui.addMessageAction({
+  label: PHONE ? "Copy a link from the preview" : "Open a link from the preview",
+  icon: "res://ic_mana_link_plus",
+  async visible(ctx) {
+    const m = ctx.message ?? (await messageById(ctx.messageId));
+    return !!m && linksIn(m).length > 0 && (await previewLinks(m)).length > 0;
+  },
+  async onPress(ctx) {
+    const m = ctx.message ?? (await messageById(ctx.messageId));
+    if (!m) return;
+    const links = await previewLinks(m);
+    if (!links.length) {
+      phoenix.ui.toast("No link in the preview");
+      return;
+    }
+    let pick = 0;
+    if (links.length > 1) {
+      pick = await phoenix.ui.choose({ title: "Which link?", options: links.map((l) => l.label) });
+      if (pick < 0) return;
+    }
+    const url = links[pick].url;
+    if (!PHONE && phoenix.ui.openUrl) {
+      try {
+        phoenix.ui.openUrl(url);
+        return;
+      } catch (err) {
+        phoenix.log.warn("open:", err);
+      }
+    }
+    phoenix.ui.copy(url);
+    phoenix.ui.toast("Link copied");
   },
 });
