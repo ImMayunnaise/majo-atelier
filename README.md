@@ -16,7 +16,7 @@ They need Sunbird 0.8.6 or newer, and 0.8.9 for the newest ones.
 | [Message Link Embeds](message-link-embeds) | Links to Discord messages show that message under them, like a forward: author, text, picture, files and embeds | `.js` | 🖥️ PC · 📱 Phone |
 | [Duplicate Category](duplicate-category) | Right click a category to copy it with its channels, settings and permissions | `.js` | 🖥️ PC |
 
-On a phone, the right click menus don't exist: Server Roles, Timezones and Message Link Embeds
+On a phone, the right click menus don't exist: Server Roles, Timezones, Message Link Embeds
 and Jump To Top are in the menu you get by holding a message instead.
 
 ### Good to know
