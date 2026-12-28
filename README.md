@@ -77,10 +77,12 @@ also see it next to them in a server's member list. Group DMs never get one.
 
 ## Install
 
-**As a plugin repository (recommended, updates itself):** in **Sunbird > Plugins**, open
+**As a plugin repository (recommended):** in **Sunbird > Plugins**, open
 **Plugin Repositories**, press **Add repository** and type `ImMayunnaise/majo-atelier`. Every
-plugin here then shows in the catalog, ready to install, and updates itself when a new release
-comes out.
+plugin here then shows in the catalog, ready to install.
+
+To get a new release: open Sunbird's settings, go to **Updater > Sunbird update**, press
+**Check for updates**, then **Apply**. Your plugins from this repository update at the same time.
 
 **From a file:** download the plugin's `.wasm` or `.js` from [Releases](../../releases), then in
 Discord open **Sunbird > Plugins**, press **+ File** and pick it.
