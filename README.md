@@ -51,7 +51,9 @@ also see it next to them in a server's member list. Group DMs never get one.
 
 **Owner Crown**
 
-![Owner Crown](owner-crown/screenshots/member-list.png)
+![Owner Crown in a message on PC](owner-crown/screenshots/pc-message.png) ![Owner Crown in the member list on PC](owner-crown/screenshots/pc-members.png)
+
+![Owner Crown in the member list on a phone](owner-crown/screenshots/phone-members.png)
 
 **Jump To Top**
 
