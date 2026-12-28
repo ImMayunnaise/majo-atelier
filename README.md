@@ -19,6 +19,18 @@ They need Sunbird 0.8.6 or newer, and 0.8.9 for the newest ones.
 On a phone, the right click menus don't exist: Server Roles and Timezones are in the menu you get
 by holding a message instead.
 
+### How Ghosted decides
+
+Ghosted looks at the **last message** of each DM with one person:
+
+- 👻 **pale ghost**: their message is the last one, so you haven't answered yet.
+- 👻 **pink ghost** (off by default): your message is the last one, so they haven't answered you.
+
+In its settings you choose how long to wait before the ghost shows (12 hours by default) and when
+an old conversation stops counting (after a week by default), so a chat that simply ended doesn't
+keep a ghost forever. Sunbird draws the ghost wherever that person's name is listed, so you can
+also see it next to them in a server's member list. Group DMs never get one.
+
 ## Preview
 
 **Server Roles**

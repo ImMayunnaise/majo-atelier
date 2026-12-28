@@ -1,5 +1,5 @@
 // @description When someone posts a link to a Discord message, shows that message under it like a forward: who wrote it, its text, its picture, its files and its embeds
-// @version 1.1.0
+// @version 1.1.1
 // @author Mayu
 // @permissions gateway discord
 // @min-sunbird 0.8.9
@@ -113,7 +113,8 @@ function embedsFor(t, guild) {
   /** @type {any} */
   const main = {
     type: "rich",
-    url: `https://discord.com/channels/${guild}/${t.channel_id}/${t.id}?${MARK}`,
+    // Not a message link: Discord draws those as its own little chip instead of the preview.
+    url: `https://${MARK}.invalid/${guild}/${t.channel_id}/${t.id}`,
     color: 0x8a76f2,
     author: { name: t.author?.global_name || t.author?.username || "someone", icon_url: avatar },
     timestamp: t.timestamp,
@@ -130,8 +131,36 @@ function embedsFor(t, guild) {
   }
   if (t.sticker_items?.length) main.footer = { text: `Sticker: ${t.sticker_items.map((s) => s.name).join(", ")}` };
   const list = [main];
-  if (settings.embeds) list.push(...(t.embeds ?? []).slice(0, 4));
+  if (settings.embeds) list.push(...(t.embeds ?? []).slice(0, 4).map((e, i) => copyEmbed(e, t.id, i)));
   return list;
+}
+
+/**
+ * One of the linked message's own embeds, redrawn as a plain card: videos and link previews
+ * need data the client only has for the original message.
+ * @param {any} e @param {string} id @param {number} i
+ */
+function copyEmbed(e, id, i) {
+  /** @type {any} */
+  const card = {
+    type: "rich",
+    url: `https://${MARK}.invalid/embed/${id}/${i}`,
+    color: e.color ?? 0x8a76f2,
+  };
+  if (e.title) card.title = e.title;
+  if (e.description) card.description = String(e.description).slice(0, 1000);
+  if (e.author?.name) card.author = { name: e.author.name, icon_url: e.author.icon_url };
+  const link = e.url && !String(e.url).includes(MARK) ? String(e.url) : null;
+  if (link) {
+    // The card's link sits in its text, since its own url only marks it as ours.
+    card.description = `${card.description ? card.description + "\n" : ""}${link}`;
+  }
+  const picture = e.image ?? e.thumbnail;
+  if (picture?.url) card.image = { url: picture.url, proxy_url: picture.proxy_url, width: picture.width, height: picture.height };
+  const by = e.provider?.name ?? e.footer?.text;
+  if (by) card.footer = { text: by };
+  if (e.fields?.length) card.fields = e.fields.slice(0, 6);
+  return card;
 }
 
 /** `m` with the previews of the messages it links, if they are all known by now. @template {Phoenix.Message} M @param {M} m @returns {M | null} */
