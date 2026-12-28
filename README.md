@@ -49,6 +49,30 @@ also see it next to them in a server's member list. Group DMs never get one.
 
 ![Elaina Sky](elaina-sky/screenshots/settings.png)
 
+**Owner Crown**
+
+![Owner Crown](owner-crown/screenshots/member-list.png)
+
+**Jump To Top**
+
+![Jump To Top](jump-to-top/screenshots/link.png)
+
+**Cancel Friend Request**
+
+![Cancel Friend Request](cancel-friend-request/screenshots/menu.png)
+
+**Ghosted**
+
+![Ghosted](ghosted/screenshots/dm-list.png)
+
+**Message Link Embeds**
+
+![Message Link Embeds](message-link-embeds/screenshots/previews.png)
+
+**Duplicate Category**
+
+![Duplicate Category menu](duplicate-category/screenshots/menu.png) ![The copied category](duplicate-category/screenshots/copy.png)
+
 ## Install
 
 **As a plugin repository (recommended, updates itself):** in **Sunbird > Plugins**, open
