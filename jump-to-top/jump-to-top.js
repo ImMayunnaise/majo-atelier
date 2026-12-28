@@ -1,5 +1,5 @@
-// @description A button in the channel header, /top, and on PC a right click on a channel, that give you a link to the very first message of the channel
-// @version 1.1.1
+// @description A link to the very first message of the channel: from the header button, /top, a right click on a channel (PC) or by holding any message (phone)
+// @version 1.2.0
 // @author Mayu
 // @permissions discord-read messages
 // @min-sunbird 0.8.9
@@ -69,3 +69,15 @@ phoenix.ui.addMenuAction?.({
     return jump(ctx, ctx.channelId ?? null);
   },
 });
+
+// Phones don't always show header buttons, and channels you can't write in have no /top: holding
+// any message works everywhere.
+if (PHONE) {
+  phoenix.ui.addMessageAction({
+    label: "Jump to the first message",
+    icon: "res://ic_mana_arrow_angle_up_left",
+    onPress(ctx) {
+      return jump(ctx, ctx.channelId ?? null);
+    },
+  });
+}

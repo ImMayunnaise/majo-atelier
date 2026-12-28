@@ -10,14 +10,14 @@ They need Sunbird 0.8.6 or newer, and 0.8.9 for the newest ones.
 | [Text Moods](text-moods) | Talk in a mood: UwU, Shy, Neko, Tsundere, Yandere or Mommy, in French or English | `.js` | 🖥️ PC · 📱 Phone |
 | [Elaina Sky](elaina-sky) | For the Elaina themes: Ashen Wanderer's accent follows the sky, Skyward's message effects follow the server you're in | `.js` | 🖥️ PC |
 | [Owner Crown](owner-crown) | A crown next to the server owner's name, in messages and in the member list | `.js` | 🖥️ PC · 📱 Phone |
-| [Jump To Top](jump-to-top) | A header button, `/top`, or on PC a right click on a channel, linking to the very first message of the channel | `.js` | 🖥️ PC · 📱 Phone |
+| [Jump To Top](jump-to-top) | A link to the very first message of the channel: header button, `/top`, right click on a channel (PC) or hold any message (phone) | `.js` | 🖥️ PC · 📱 Phone |
 | [Cancel Friend Request](cancel-friend-request) | Right click someone to cancel the friend request you sent them | `.js` | 🖥️ PC |
 | [Ghosted](ghosted) | A little ghost next to DMs you haven't answered, or that haven't answered you | `.js` | 🖥️ PC · 📱 Phone |
 | [Message Link Embeds](message-link-embeds) | Links to Discord messages show that message under them, like a forward: author, text, picture, files and embeds | `.js` | 🖥️ PC · 📱 Phone |
 | [Duplicate Category](duplicate-category) | Right click a category to copy it with its channels, settings and permissions | `.js` | 🖥️ PC |
 
 On a phone, the right click menus don't exist: Server Roles, Timezones and Message Link Embeds
-are in the menu you get by holding a message instead.
+and Jump To Top are in the menu you get by holding a message instead.
 
 ### Good to know
 
@@ -30,7 +30,8 @@ are in the menu you get by holding a message instead.
   channel you can't write in, it can still think you're on the last server until you open a DM or a
   channel you can write in, so the crown can stay there a moment.
 - **Jump To Top**: the link shows as a message only you can see. On PC, a right click on a channel
-  puts it in that channel, which also works in channels you can't write in.
+  puts it in that channel; on a phone, hold any message of the channel. Both work in channels you
+  can't write in.
 - **Duplicate Category** needs the Manage Channels permission. Messages are not copied.
 
 ### How Ghosted decides
