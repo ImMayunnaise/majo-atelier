@@ -1,12 +1,13 @@
 // @description A button in the channel header, and /top, that gives you a link to the very first message of the channel
-// @version 1.0.0
+// @version 1.0.1
 // @author Mayu
 // @permissions discord-read
 // @min-sunbird 0.8.9
 
 /** @param {Phoenix.UiContext} ctx */
 async function jump(ctx) {
-  const channel = ctx.channelId;
+  // The header button on PC doesn't say which channel it was pressed in.
+  const channel = ctx.channelId ?? phoenix.here?.().channelId ?? null;
   if (!channel) {
     phoenix.ui.toast("Open a channel first");
     return;

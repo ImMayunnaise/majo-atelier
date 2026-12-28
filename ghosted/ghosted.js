@@ -1,5 +1,5 @@
 // @description A little ghost next to people in your DMs: you haven't answered their last message, or they haven't answered yours
-// @version 1.0.0
+// @version 1.0.1
 // @author Mayu
 // @permissions gateway discord-read
 // @min-sunbird 0.8.9
@@ -20,22 +20,18 @@ const settings = phoenix.settings.define({
     onChange: () => redraw(),
   },
   hours: {
-    type: "slider",
-    title: "Wait before showing it (hours)",
-    min: 0,
-    max: 72,
-    step: 1,
-    default: 12,
+    type: "select",
+    title: "Wait before showing it",
+    options: [{ value: "0", label: "Right away" }, { value: "1", label: "1 hour" }, { value: "6", label: "6 hours" }, { value: "12", label: "12 hours" }, { value: "24", label: "1 day" }, { value: "48", label: "2 days" }, { value: "72", label: "3 days" }],
+    default: "12",
     onChange: () => redraw(),
   },
   dms: {
-    type: "slider",
+    type: "select",
     title: "Recent DMs to check at startup",
     description: "Only the DMs Discord didn't already keep are asked for, one by one",
-    min: 5,
-    max: 60,
-    step: 5,
-    default: 25,
+    options: [{ value: "10", label: "10" }, { value: "25", label: "25" }, { value: "50", label: "50" }],
+    default: "25",
   },
 });
 
@@ -61,7 +57,7 @@ const madeAt = (id) => Number((BigInt(id) >> 22n) + 1420070400000n);
 function ghostFor(userId) {
   const dm = dms.get(userId);
   if (!dm || !me) return null;
-  if (Date.now() - madeAt(dm.lastId) < settings.hours * 3_600_000) return null;
+  if (Date.now() - madeAt(dm.lastId) < Number(settings.hours) * 3_600_000) return null;
   if (dm.by === userId && settings.mine) {
     return { text: "👻", color: PALE, icons: [{ svg: GHOST, color: PALE }] };
   }
@@ -101,7 +97,7 @@ async function load() {
   const recent = list
     .filter((c) => c.type === 1 && c.last_message_id && c.recipients?.length === 1)
     .sort((a, b) => (BigInt(b.last_message_id ?? "0") > BigInt(a.last_message_id ?? "0") ? 1 : -1))
-    .slice(0, settings.dms);
+    .slice(0, Number(settings.dms));
   /** @type {Record<string, Dm>} */
   const saved = phoenix.storage.get("dms") ?? {};
   for (const c of recent) {

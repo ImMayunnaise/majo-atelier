@@ -1,10 +1,9 @@
-// @description Since when you and someone are friends, and since when a friend request is waiting. On PC right click them, on a phone it's on their profile
-// @version 1.0.0
+// @description Right click someone to see since when you're friends, or since when a friend request is waiting (phones already show it on profiles)
+// @version 1.0.1
 // @author Mayu
+// @platform desktop
 // @permissions discord-read
 // @min-sunbird 0.8.9
-
-const PHONE = phoenix.platform === "android" || phoenix.platform === "ios";
 
 const settings = phoenix.settings.define({
   format: {
@@ -98,18 +97,7 @@ function describe(userId) {
   }
 }
 
-if (PHONE) {
-  // A section on the profile's main tab.
-  phoenix.ui.addProfileSection({
-    title: "Friendship",
-    async render(ctx) {
-      if (!ctx.userId || ctx.userId === ctx.currentUserId) return null;
-      await refresh();
-      if (!known.has(ctx.userId)) await refresh(true);
-      return describe(ctx.userId)?.long ?? null;
-    },
-  });
-} else {
+
   // Desktop has no profile sections: a row in the menu on a person, whose submenu says the date.
   phoenix.ui.addMenuAction?.({
     target: "user",
@@ -130,6 +118,5 @@ if (PHONE) {
       return line ? [line.short] : [];
     },
   });
-}
 
 refresh(true);

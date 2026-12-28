@@ -1,5 +1,5 @@
 // @description When someone posts a link to a Discord message, shows who wrote it and what it says right under it
-// @version 1.0.0
+// @version 1.0.1
 // @author Mayu
 // @permissions gateway discord-read
 // @min-sunbird 0.8.9
@@ -8,20 +8,16 @@ const PHONE = phoenix.platform === "android" || phoenix.platform === "ios";
 
 const settings = phoenix.settings.define({
   length: {
-    type: "slider",
-    title: "Longest preview (characters)",
-    min: 80,
-    max: 600,
-    step: 20,
-    default: 280,
+    type: "select",
+    title: "Longest preview",
+    options: [{ value: "120", label: "Short" }, { value: "280", label: "Medium" }, { value: "600", label: "Long" }],
+    default: "280",
   },
   max: {
-    type: "slider",
+    type: "select",
     title: "Previews per message",
-    min: 1,
-    max: 4,
-    step: 1,
-    default: 2,
+    options: [{ value: "1", label: "1" }, { value: "2", label: "2" }, { value: "4", label: "4" }],
+    default: "2",
   },
 });
 
@@ -77,7 +73,7 @@ function extras(m) {
 /** @param {Phoenix.Message} m */
 function preview(m) {
   const who = m.author?.global_name || m.author?.username || "someone";
-  const body = cut(m.content ?? "", settings.length);
+  const body = cut(m.content ?? "", Number(settings.length));
   const more = extras(m);
   if (PHONE) {
     const flat = body.replace(/\s*\n\s*/g, " ");
@@ -90,15 +86,30 @@ function preview(m) {
   return lines.map((l) => `> ${l}`).join("\n");
 }
 
+/** The text of the message the accessory is drawn under: Sunbird gives only its id. @param {string} id */
+async function ownText(id) {
+  try {
+    const rows = await phoenix.stores.sql(
+      "SELECT json_extract(CAST(v AS TEXT), '$.content') AS c FROM messages WHERE k = (SELECT k FROM messages WHERE k GLOB '*:' || ? LIMIT 1)",
+      pad(id),
+    );
+    const c = rows[0]?.c;
+    return c ? String(c) : null;
+  } catch (err) {
+    phoenix.log.debug("own text:", err);
+    return null;
+  }
+}
+
 phoenix.ui.addMessageAccessory({
   placement: "content",
   async render(ctx) {
-    const content = ctx.message?.content;
+    const content = ctx.message?.content ?? (await ownText(ctx.messageId));
     if (!content || !content.includes("/channels/")) return null;
     const out = [];
     for (const [, , channel, id] of content.matchAll(LINK)) {
       if (id === ctx.messageId) continue;
-      if (out.length >= settings.max) break;
+      if (out.length >= Number(settings.max)) break;
       const m = await fetchMessage(channel, id);
       if (m) out.push(preview(m));
     }
