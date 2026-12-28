@@ -3,6 +3,9 @@
 Mayu's plugins and themes for [Sunbird](https://sunbird.tools), the client mod for Discord Phoenix.
 They need Sunbird 0.8.6 or newer, and 0.8.9 for the newest ones.
 
+> I don't speak English, so I make these plugins, READMEs and posts with the help of an AI. I test
+> everything myself before each release, and all the code is open here for anyone to check.
+
 | Plugin | What it does | Kind | Works on |
 |---|---|---|---|
 | [Server Roles](server-roles) | Every role of a server, its permissions and members, and the roles with risky permissions | `.wasm` | 🖥️ PC · 📱 Phone |
