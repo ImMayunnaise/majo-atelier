@@ -1,5 +1,5 @@
 // @description When someone posts a link to a Discord message, shows that message under it like a forward: who wrote it, its text, its picture, its files and its embeds
-// @version 1.4.1
+// @version 1.4.2
 // @author Mayu
 // @permissions gateway discord http
 // @min-sunbird 0.8.9
@@ -195,7 +195,7 @@ function copyEmbed(e, id, i) {
   if (picture?.url) card.image = { url: picture.url, proxy_url: picture.proxy_url, width: picture.width, height: picture.height };
   const by = e.provider?.name ?? e.footer?.text;
   if (by) card.footer = { text: by };
-  if (e.fields?.length) card.fields = e.fields.slice(0, 6);
+  if (e.fields?.length) card.fields = e.fields.slice(0, 25);
   return card;
 }
 
@@ -277,7 +277,7 @@ function textPreview(t) {
     if (what) lines.push(`🔗 ${e.url ? `[**${what}**](${e.url})` : `**${what}**`}`);
     const said = [];
     if (e.description) said.push(String(e.description));
-    for (const f of (e.fields ?? []).slice(0, 6)) said.push(`**${f.name}**: ${f.value}`);
+    for (const f of (e.fields ?? []).slice(0, 25)) said.push(`**${f.name}**: ${f.value}`);
     if (e.footer?.text) said.push(`*${e.footer.text}*`);
     let block = said.join("\n");
     if (block.length > budget) block = budget > 1 ? block.slice(0, budget - 1).trimEnd() + "…" : "";
