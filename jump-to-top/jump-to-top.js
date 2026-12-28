@@ -1,5 +1,5 @@
 // @description A button in the channel header, /top, and on PC a right click on a channel, that give you a link to the very first message of the channel
-// @version 1.1.0
+// @version 1.1.1
 // @author Mayu
 // @permissions discord-read messages
 // @min-sunbird 0.8.9
@@ -36,8 +36,9 @@ async function jump(ctx, picked = null) {
       ctx.reply?.(text);
     } else {
       // On PC a reply is only a toast, where the link can't be clicked: a message only you see instead.
-      // Shown where you are, even when the channel was right clicked in the list.
-      const open = phoenix.here?.().channelId ?? channel;
+      // From the channel menu, it goes in that channel: Sunbird only knows the open channel by its
+      // message box, which channels you can't write in don't have.
+      const open = picked ?? phoenix.here?.().channelId ?? channel;
       phoenix.messages.addLocal(open, text, { author: "Jump To Top", guildId: guild === "@me" ? undefined : guild });
     }
   } catch (err) {

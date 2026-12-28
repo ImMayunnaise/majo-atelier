@@ -1,5 +1,5 @@
 // @description When someone posts a link to a Discord message, shows that message under it like a forward: who wrote it, its text, its picture, its files and its embeds
-// @version 1.4.0
+// @version 1.4.1
 // @author Mayu
 // @permissions gateway discord http
 // @min-sunbird 0.8.9
@@ -268,9 +268,21 @@ function textPreview(t) {
   if (body) lines.push(...body.split("\n"));
   for (const f of [...(t.attachments ?? []), ...parts.files].slice(0, 5)) lines.push(`📎 [${f.filename}](${f.url})`);
   for (const p of parts.pictures.slice(0, 3)) lines.push(`🖼️ [picture](${p.url})`);
-  for (const e of (settings.embeds ? t.embeds ?? [] : []).slice(0, 2)) {
-    const what = e.title || e.provider?.name || e.url;
-    if (what) lines.push(`🔗 ${e.url ? `[${what}](${e.url})` : what}`);
+  // A message that is all embeds shows them whatever the setting: they are all it says.
+  const embedsShown = settings.embeds || !content.trim() ? t.embeds ?? [] : [];
+  let budget = max;
+  for (const e of embedsShown.slice(0, 2)) {
+    if (e.author?.name) lines.push(e.author.name);
+    const what = e.title || (e.description ? "" : e.provider?.name || e.url);
+    if (what) lines.push(`🔗 ${e.url ? `[**${what}**](${e.url})` : `**${what}**`}`);
+    const said = [];
+    if (e.description) said.push(String(e.description));
+    for (const f of (e.fields ?? []).slice(0, 6)) said.push(`**${f.name}**: ${f.value}`);
+    if (e.footer?.text) said.push(`*${e.footer.text}*`);
+    let block = said.join("\n");
+    if (block.length > budget) block = budget > 1 ? block.slice(0, budget - 1).trimEnd() + "…" : "";
+    budget -= block.length;
+    if (block) lines.push(...block.split("\n"));
   }
   return lines.map((l) => `> ${l}`).join("\n");
 }
