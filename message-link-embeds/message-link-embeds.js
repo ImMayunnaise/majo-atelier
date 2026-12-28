@@ -1,5 +1,5 @@
 // @description When someone posts a link to a Discord message, shows that message under it like a forward: who wrote it, its text, its picture, its files and its embeds
-// @version 1.3.0
+// @version 1.4.0
 // @author Mayu
 // @permissions gateway discord http
 // @min-sunbird 0.8.9
@@ -99,17 +99,48 @@ function linksIn(m) {
 /** A message that is nothing but links: Discord draws those as its own chip and shows no embeds. @param {Phoenix.Message} m */
 const onlyLinks = (m) => !(m.content ?? "").replace(LINK, "").trim();
 
+/**
+ * What a message built with components holds (bots' "Components V2" layouts): their text,
+ * pictures and files, since such messages have no content or embeds of their own.
+ * @param {any} t
+ */
+function partsOf(t) {
+  /** @type {string[]} */
+  const text = [];
+  /** @type {{ url: string, proxy_url?: string, width?: number, height?: number }[]} */
+  const pictures = [];
+  /** @type {{ filename: string, url: string }[]} */
+  const files = [];
+  const walk = (/** @type {any[]} */ list) => {
+    for (const c of list ?? []) {
+      if (!c || typeof c !== "object") continue;
+      if (c.type === 10 && c.content) text.push(String(c.content));
+      if (c.type === 11 && c.media?.url) pictures.push(c.media);
+      if (c.type === 12) for (const item of c.items ?? []) if (item.media?.url) pictures.push(item.media);
+      if (c.type === 13 && c.file?.url) files.push({ filename: c.file.url.split("/").pop()?.split("?")[0] ?? "file", url: c.file.url });
+      if (c.components) walk(c.components);
+      if (c.accessory) walk([c.accessory]);
+    }
+  };
+  walk(t.components);
+  return { text: text.join("\n"), pictures, files };
+}
+
 const IMAGE = /\.(png|jpe?g|gif|webp|avif)$/i;
 
 /** The embeds that show `t`, like a forwarded message. @param {Phoenix.Message} t @param {string} guild @returns {any[]} */
 function embedsFor(t, guild) {
   const max = Number(settings.length);
-  const content = t.content ?? "";
+  const parts = partsOf(t);
+  const content = [t.content ?? "", parts.text].filter(Boolean).join("\n");
   const text = content.length > max ? content.slice(0, max - 1) + "…" : content;
-  const files = t.attachments ?? [];
-  const picture = settings.picture
+  /** @type {any[]} */
+  const files = [...(t.attachments ?? []), ...parts.files];
+  /** @type {any} */
+  let picture = settings.picture
     ? files.find((f) => String(f.content_type ?? "").startsWith("image/") || IMAGE.test(f.filename ?? ""))
     : undefined;
+  if (!picture && settings.picture && parts.pictures[0]) picture = parts.pictures[0];
   const others = files.filter((f) => f !== picture);
   const avatar = t.author?.avatar
     ? `https://cdn.discordapp.com/avatars/${t.author.id}/${t.author.avatar}.png?size=64`
@@ -229,12 +260,14 @@ phoenix.discord.onResponse({ method: "GET", pathPrefix: "/channels/", pathSuffix
 function textPreview(t) {
   const who = t.author?.global_name || t.author?.username || "someone";
   const max = Number(settings.length);
-  const content = t.content ?? "";
+  const parts = partsOf(t);
+  const content = [t.content ?? "", parts.text].filter(Boolean).join("\n");
   const body = content.length > max ? content.slice(0, max - 1) + "…" : content;
   const seconds = Math.floor(new Date(t.timestamp).getTime() / 1000);
   const lines = [`**${who}** · <t:${seconds}:R>`];
   if (body) lines.push(...body.split("\n"));
-  for (const f of (t.attachments ?? []).slice(0, 5)) lines.push(`📎 [${f.filename}](${f.url})`);
+  for (const f of [...(t.attachments ?? []), ...parts.files].slice(0, 5)) lines.push(`📎 [${f.filename}](${f.url})`);
+  for (const p of parts.pictures.slice(0, 3)) lines.push(`🖼️ [picture](${p.url})`);
   for (const e of (settings.embeds ? t.embeds ?? [] : []).slice(0, 2)) {
     const what = e.title || e.provider?.name || e.url;
     if (what) lines.push(`🔗 ${e.url ? `[${what}](${e.url})` : what}`);
@@ -308,7 +341,10 @@ async function previewLinks(m) {
   for (const l of linksIn(m)) {
     const t = await lookUp(l.channel, l.id);
     if (!t) continue;
-    for (const f of t.attachments ?? []) add(`📎 ${f.filename}`, f.url);
+    const parts = partsOf(t);
+    for (const f of [...(t.attachments ?? []), ...parts.files]) add(`📎 ${f.filename}`, f.url);
+    for (const p of parts.pictures) add(`🖼️ ${p.url.split("/").pop()?.split("?")[0] ?? "picture"}`, p.url);
+    for (const [url] of parts.text.matchAll(/https?:\/\/[^\s<>()]+/g)) add(`🔗 ${url}`, url);
     for (const [url] of (t.content ?? "").matchAll(/https?:\/\/[^\s<>()]+/g)) add(`🔗 ${url}`, url);
     for (const e of t.embeds ?? []) add(`🔗 ${e.title || e.provider?.name || e.url}`, e.url);
   }

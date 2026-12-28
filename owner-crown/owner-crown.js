@@ -1,5 +1,5 @@
 // @description A crown next to the server owner's name, in messages and in the member list, even in big servers where Discord leaves it out
-// @version 1.0.0
+// @version 1.0.1
 // @author Mayu
 // @permissions gateway discord-read
 // @min-sunbird 0.8.9
@@ -55,7 +55,8 @@ async function loadOwner(guild) {
 
 /** @param {string} userId */
 function crownFor(userId) {
-  const guild = phoenix.here?.().guildId;
+  const here = phoenix.here?.();
+  const guild = here?.channelId ? here.guildId : null;
   if (!guild || owners.get(guild) !== userId) return null;
   return { text: "👑", color: GOLD, icons: [{ svg: CROWN, color: GOLD }] };
 }
@@ -79,11 +80,22 @@ phoenix.onUnload(() => { alive = false; });
   /** @type {string | null | undefined} */
   let last;
   while (alive) {
-    const guild = phoenix.here?.().guildId ?? null;
+    const here = phoenix.here?.();
+    // Off a server channel (Home, a DM, a server you just left), nobody gets a crown.
+    const guild = here?.channelId ? here.guildId ?? null : null;
     if (guild !== last) {
+      const before = last ? owners.get(last) : null;
       last = guild;
       if (guild) await loadOwner(guild);
+      const now = guild ? owners.get(guild) : null;
       redraw();
+      // Each person's crown is kept until their own redraw, so redraw the two owners by name too.
+      for (const id of [before, now]) {
+        if (id) {
+          inMessages?.update?.(id);
+          inMembers?.update?.(id);
+        }
+      }
     }
     await phoenix.sleep(600);
   }

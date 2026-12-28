@@ -1,15 +1,15 @@
-// @description A button in the channel header, and /top, that gives you a link to the very first message of the channel
-// @version 1.0.2
+// @description A button in the channel header, /top, and on PC a right click on a channel, that give you a link to the very first message of the channel
+// @version 1.1.0
 // @author Mayu
 // @permissions discord-read messages
 // @min-sunbird 0.8.9
 
 const PHONE = phoenix.platform === "android" || phoenix.platform === "ios";
 
-/** @param {Phoenix.UiContext} ctx */
-async function jump(ctx) {
+/** @param {{ channelId?: string | null, reply?: (text: string) => unknown }} ctx @param {string | null} [picked] a channel right clicked in the list */
+async function jump(ctx, picked = null) {
   // The header button on PC doesn't say which channel it was pressed in.
-  const channel = ctx.channelId ?? phoenix.here?.().channelId ?? null;
+  const channel = picked ?? ctx.channelId ?? phoenix.here?.().channelId ?? null;
   if (!channel) {
     phoenix.ui.toast("Open a channel first");
     return;
@@ -33,10 +33,12 @@ async function jump(ctx) {
     const who = first.author?.global_name || first.author?.username || "someone";
     const text = `⬆️ [Jump to the first message](https://discord.com/channels/${guild}/${channel}/${first.id}), by ${who} <t:${seconds}:D>`;
     if (PHONE) {
-      ctx.reply(text);
+      ctx.reply?.(text);
     } else {
       // On PC a reply is only a toast, where the link can't be clicked: a message only you see instead.
-      phoenix.messages.addLocal(channel, text, { author: "Jump To Top", guildId: guild === "@me" ? undefined : guild });
+      // Shown where you are, even when the channel was right clicked in the list.
+      const open = phoenix.here?.().channelId ?? channel;
+      phoenix.messages.addLocal(open, text, { author: "Jump To Top", guildId: guild === "@me" ? undefined : guild });
     }
   } catch (err) {
     phoenix.log.error("jump:", err);
@@ -55,5 +57,14 @@ phoenix.commands.register({
   description: "Link to the first message of this channel",
   execute(_args, ctx) {
     return jump(ctx);
+  },
+});
+
+// On PC, also from the channel list, for channels you can read but can't write in.
+phoenix.ui.addMenuAction?.({
+  target: "channel",
+  label: "Jump to the first message",
+  onPress(ctx) {
+    return jump(ctx, ctx.channelId ?? null);
   },
 });
