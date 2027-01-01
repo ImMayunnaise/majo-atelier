@@ -18,6 +18,8 @@ They need Sunbird 0.8.6 or newer, and 0.9.0 for the newest ones.
 | [Ghosted](ghosted) | A little ghost next to DMs you haven't answered, or that haven't answered you | `.js` | 🖥️ PC · 📱 Phone |
 | [Message Link Embeds](message-link-embeds) | Links to Discord messages show that message under them, like a forward: author, text, picture, files and embeds | `.js` | 🖥️ PC · 📱 Phone |
 | [Duplicate Category](duplicate-category) | Right click a category to copy it with its channels, settings and permissions | `.js` | 🖥️ PC |
+| [Open In App](open-in-app) | Right click a message with a Spotify, Steam, Epic Games or TIDAL link to open it in the app | `.js` | 🖥️ PC |
+| [Clip Upload Mobile](clip-upload-mobile) | Send an MP4 as a Discord clip from your phone, with the clip button or `/clip` | `.js` | 📱 Phone |
 
 On a phone, the right click menus don't exist: Server Roles, Timezones, Message Link Embeds
 and First Message are in the menu you get by holding a message instead.
@@ -37,6 +39,11 @@ and First Message are in the menu you get by holding a message instead.
   a phone, hold any message of the channel and tap the link that shows. Both work in channels you
   can't write in. `/top` works everywhere you can write.
 - **Duplicate Category** needs the Manage Channels permission. Messages are not copied.
+- **Open In App** opens the app's own link, so the app has to be installed. With several links in one
+  message, it opens the first one of each app.
+- **Clip Upload Mobile** is the phone version of Sunbird's own Clip Upload, which only works on PC.
+  The video has to be an MP4 (H.264 video, AAC audio) of 16 MiB or less, the most the phone's file
+  picker hands over, and within your own Discord upload limit.
 
 ### How Ghosted decides
 

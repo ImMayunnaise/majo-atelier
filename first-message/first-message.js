@@ -1,5 +1,5 @@
 // @description Go to the very first message of a channel: right click the channel (PC), hold any message (phone) or type /top. Works in channels you can't write in
-// @version 2.0.0
+// @version 2.0.1
 // @author Mayu
 // @permissions discord-read gateway messages
 // @min-sunbird 0.9.0
@@ -89,7 +89,7 @@ phoenix.ui.addMenuAction?.({
 if (PHONE) {
   phoenix.ui.addMessageAction({
     label: "Jump to the first message",
-    icon: "res://ic_mana_arrow_angle_up_left",
+    icon: "res://ic_mana_arrow_large_up",
     onPress(ctx) {
       return jump(ctx, ctx.channelId ?? null);
     },
