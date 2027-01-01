@@ -85,43 +85,31 @@ also see it next to them in a server's member list. Group DMs never get one.
 
 **Server Roles**
 
-![The roles of a server](server-roles/screenshots/roles.png)
+![Server Roles on PC](server-roles/screenshots/roles.png)
 
-![The roles with risky permissions](server-roles/screenshots/risky.png)
-
-<p>
-<img src="server-roles/screenshots/phone-roles.jpg" width="240" alt="The roles of a server on a phone">
-<img src="server-roles/screenshots/phone-role.jpg" width="240" alt="The permissions of a role on a phone">
-</p>
+<img src="server-roles/screenshots/phone-roles.jpg" width="240" alt="Server Roles on a phone">
 
 **Timezones**
 
-![A local time next to a name](timezones/screenshots/result.png)
+![Timezones on PC](timezones/screenshots/result.png)
 
-![Picking a timezone on PC](timezones/screenshots/picker.png)
-
-<img src="timezones/screenshots/phone-result.jpg" width="480" alt="A local time after a message's time on a phone">
+<img src="timezones/screenshots/phone-result.jpg" width="480" alt="Timezones on a phone">
 
 **Text Moods**
 
-![Messages in several moods](text-moods/screenshots/examples.png)
+![Text Moods on PC](text-moods/screenshots/examples.png)
 
-![The mood button on PC](text-moods/screenshots/button.png)
-
-<p>
-<img src="text-moods/screenshots/phone-button.jpg" width="360" alt="The mood button on a phone">
-<img src="text-moods/screenshots/phone-picker.jpg" width="240" alt="Picking a mood on a phone">
-</p>
+<img src="text-moods/screenshots/phone-picker.jpg" width="240" alt="Text Moods on a phone">
 
 **Elaina Sky**
 
-![Elaina Sky](elaina-sky/screenshots/settings.png)
+![Elaina Sky on PC](elaina-sky/screenshots/settings.png)
 
 **Owner Crown**
 
-![Owner Crown in a message on PC](owner-crown/screenshots/pc-message.png) ![Owner Crown in the member list on PC](owner-crown/screenshots/pc-members.png)
+![Owner Crown on PC](owner-crown/screenshots/pc-message.png)
 
-![Owner Crown in the member list on a phone](owner-crown/screenshots/phone-members.png)
+<img src="owner-crown/screenshots/phone-members.png" width="480" alt="Owner Crown on a phone">
 
 **First Message**
 
@@ -129,15 +117,15 @@ also see it next to them in a server's member list. Group DMs never get one.
 
 **Cancel Friend Request**
 
-![Cancel Friend Request](cancel-friend-request/screenshots/menu.png)
+![Cancel Friend Request on PC](cancel-friend-request/screenshots/menu.png)
 
 **Ghosted**
 
-![Ghosted](ghosted/screenshots/dm-list.png)
+![Ghosted on PC](ghosted/screenshots/dm-list.png)
 
 **Message Link Embeds**
 
-![Message Link Embeds](message-link-embeds/screenshots/previews.png)
+![Message Link Embeds on PC](message-link-embeds/screenshots/previews.png)
 
 **Message Colors**
 
@@ -147,7 +135,7 @@ also see it next to them in a server's member list. Group DMs never get one.
 
 **Duplicate Category**
 
-![Duplicate Category menu](duplicate-category/screenshots/menu.png) ![The copied category](duplicate-category/screenshots/copy.png)
+![Duplicate Category on PC](duplicate-category/screenshots/menu.png)
 
 ## Install
 
