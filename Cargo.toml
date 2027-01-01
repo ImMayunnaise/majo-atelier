@@ -1,5 +1,6 @@
 [workspace]
 members  = [
+  "message-colors",
   "server-roles",
 ]
 resolver = "3"
@@ -11,7 +12,7 @@ publish = false
 [workspace.dependencies]
 # The SDK and plugin-pack come from this Sunbird commit, the same one the
 # official plugins are built with.
-sunbird-sdk = { git = "https://github.com/sunbird-tools/sunbird", rev = "9db86e4db7684ae6e87b6b57312d87974348c622" }
+sunbird-sdk = { git = "https://github.com/sunbird-tools/sunbird", rev = "b0b1c56af6d7c29420aead0377376f0e408c689f" }
 
 [profile.release]
 codegen-units = 1

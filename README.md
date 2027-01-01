@@ -17,6 +17,7 @@ They need Sunbird 0.8.6 or newer, and 0.9.0 for the newest ones.
 | [Cancel Friend Request](cancel-friend-request) | Right click someone to cancel the friend request you sent them | `.js` | 🖥️ PC |
 | [Ghosted](ghosted) | A little ghost next to DMs you haven't answered, or that haven't answered you | `.js` | 🖥️ PC · 📱 Phone |
 | [Message Link Embeds](message-link-embeds) | Links to Discord messages show that message under them, like a forward: author, text, picture, files and embeds | `.js` | 🖥️ PC · 📱 Phone |
+| [Message Colors](message-colors) | Color swatches on messages with a color code (`#ff66aa`, `rgb()`, `hsl()`): click or tap one to copy its code | `.wasm` | 🖥️ PC · 📱 Phone |
 | [Duplicate Category](duplicate-category) | Right click a category to copy it with its channels, settings and permissions | `.js` | 🖥️ PC |
 | [Open In App](open-in-app) | Right click a message with a Spotify, Steam, Epic Games or TIDAL link to open it in the app | `.js` | 🖥️ PC |
 | [Clip Upload Mobile](clip-upload-mobile) | Send an MP4 as a Discord clip from your phone, with the clip button or `/clip` | `.js` | 📱 Phone |
@@ -41,6 +42,10 @@ and First Message are in the menu you get by holding a message instead.
 - **Duplicate Category** needs the Manage Channels permission. Messages are not copied.
 - **Open In App** opens the app's own link, so the app has to be installed. With several links in one
   message, it opens the first one of each app.
+- **Message Colors** shows up to 6 colors per message, after the name on PC and after the time on a
+  phone. When someone sends several messages in a row, Discord only shows the name on the first one:
+  the swatches of the next ones go under the text on PC, and in the left margin on a phone. On a
+  phone, more than 3 colors go in a row under the text, and tapping it copies them all.
 - **Clip Upload Mobile** is the phone version of Sunbird's own Clip Upload, which only works on PC.
   The video has to be an MP4 (H.264 video, AAC audio) of 16 MiB or less, the most the phone's file
   picker hands over, and within your own Discord upload limit.
@@ -96,6 +101,12 @@ also see it next to them in a server's member list. Group DMs never get one.
 **Message Link Embeds**
 
 ![Message Link Embeds](message-link-embeds/screenshots/previews.png)
+
+**Message Colors**
+
+![Message Colors on PC](message-colors/screenshots/pc.png)
+
+<img src="message-colors/screenshots/phone.jpg" width="480" alt="Message Colors on a phone">
 
 **Duplicate Category**
 
@@ -197,7 +208,7 @@ The `.js` plugins need no build. The `.wasm` ones need the Rust toolchain in
 `Cargo.toml`:
 
 ```sh
-cargo install --locked --git https://github.com/sunbird-tools/sunbird --rev 9db86e4db7684ae6e87b6b57312d87974348c622 plugin-pack
+cargo install --locked --git https://github.com/sunbird-tools/sunbird --rev b0b1c56af6d7c29420aead0377376f0e408c689f plugin-pack
 plugin-pack server-roles/ --out dist
 ```
 
