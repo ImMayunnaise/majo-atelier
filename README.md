@@ -27,6 +27,20 @@ and First Message are in the menu you get by holding a message instead.
 
 ### Good to know
 
+- **Server Roles**: right click a server on PC, or hold a message in it on a phone. Pick a role to see
+  its permissions and who has it. On PC, the **Risky permissions** tab lists the roles that can change,
+  delete or moderate things. Big servers only send Discord the members you've seen (online list,
+  messages, voice), so the member counts can be lower than the real ones.
+- **Timezones**: right click someone on PC, or hold one of their messages on a phone, then **Set
+  timezone**. Daylight saving time is handled for you. In the settings you can use a 12-hour clock, hide
+  the time in messages and list everyone you gave a timezone. To take one off, open the same menu and
+  pick **Remove timezone**. Only you see these times.
+- **Text Moods**: pick a mood with the heart button in the message box (a palette on a phone). It stays
+  on and changes every message you send until you pick **Off**, and everyone sees the changed text.
+  Links, mentions, emojis and code are left alone. The settings have the intensity (1 to 3) and the
+  language (Auto, French or English).
+- **Cancel Friend Request**: the row only shows on people with a request from you still waiting. If you
+  just sent it, wait about ten seconds and open the menu twice. They aren't told.
 - **Message Link Embeds**: when a message is *only* a link, Discord draws its own little chip and
   shows no embeds, so the preview shows as text under it. Text added under a message can't be
   clicked: right click the message (hold it on a phone) and pick **Open a link from the preview**
@@ -39,14 +53,19 @@ and First Message are in the menu you get by holding a message instead.
   header button on PC): on PC, right click a channel and Discord goes straight to its first message; on
   a phone, hold any message of the channel and tap the link that shows. Both work in channels you
   can't write in. `/top` works everywhere you can write.
-- **Duplicate Category** needs the Manage Channels permission. Messages are not copied.
-- **Open In App** opens the app's own link, so the app has to be installed. With several links in one
+- **Duplicate Category** needs the Manage Channels permission. The copy goes right under the original,
+  with "(copy)" after its name. Messages are not copied. Channels are made one by one, so a big category
+  takes a few seconds.
+- **Open In App**: right click the message, then **Open in the app**. The row only shows when there is a
+  link it knows, and the app has to be installed. With several links in one
   message, it opens the first one of each app.
 - **Message Colors** shows up to 6 colors per message, after the name on PC and after the time on a
   phone. When someone sends several messages in a row, Discord only shows the name on the first one:
   the swatches of the next ones go under the text on PC, and in the left margin on a phone. On a
   phone, more than 3 colors go in a row under the text, and tapping it copies them all.
-- **Clip Upload Mobile** is the phone version of Sunbird's own Clip Upload, which only works on PC.
+- **Clip Upload Mobile**: tap the clip button in the message box, or type `/clip` to add a title, then
+  pick a video. It is sent right away. This is the phone version of Sunbird's own Clip Upload, which
+  only works on PC.
   The video has to be an MP4 (H.264 video, AAC audio) of 16 MiB or less, the most the phone's file
   picker hands over, and within your own Discord upload limit.
 
@@ -66,15 +85,33 @@ also see it next to them in a server's member list. Group DMs never get one.
 
 **Server Roles**
 
-![Server Roles](server-roles/screenshots/roles.png)
+![The roles of a server](server-roles/screenshots/roles.png)
+
+![The roles with risky permissions](server-roles/screenshots/risky.png)
+
+<p>
+<img src="server-roles/screenshots/phone-roles.jpg" width="240" alt="The roles of a server on a phone">
+<img src="server-roles/screenshots/phone-role.jpg" width="240" alt="The permissions of a role on a phone">
+</p>
 
 **Timezones**
 
-![Timezones](timezones/screenshots/result.png)
+![A local time next to a name](timezones/screenshots/result.png)
+
+![Picking a timezone on PC](timezones/screenshots/picker.png)
+
+<img src="timezones/screenshots/phone-result.jpg" width="480" alt="A local time after a message's time on a phone">
 
 **Text Moods**
 
-![Text Moods](text-moods/screenshots/examples.png)
+![Messages in several moods](text-moods/screenshots/examples.png)
+
+![The mood button on PC](text-moods/screenshots/button.png)
+
+<p>
+<img src="text-moods/screenshots/phone-button.jpg" width="360" alt="The mood button on a phone">
+<img src="text-moods/screenshots/phone-picker.jpg" width="240" alt="Picking a mood on a phone">
+</p>
 
 **Elaina Sky**
 
