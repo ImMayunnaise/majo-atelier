@@ -1,7 +1,7 @@
 # Majo Atelier
 
 Mayu's plugins and themes for [Sunbird](https://sunbird.tools), the client mod for Discord Phoenix.
-They need Sunbird 0.8.6 or newer, and 0.8.9 for the newest ones.
+They need Sunbird 0.8.6 or newer, and 0.9.0 for the newest ones.
 
 > I don't speak English, so I make these plugins, READMEs and posts with the help of an AI. I test
 > everything myself before each release, and all the code is open here for anyone to check.
@@ -13,14 +13,14 @@ They need Sunbird 0.8.6 or newer, and 0.8.9 for the newest ones.
 | [Text Moods](text-moods) | Talk in a mood: UwU, Shy, Neko, Tsundere, Yandere or Mommy, in French or English | `.js` | 🖥️ PC · 📱 Phone |
 | [Elaina Sky](elaina-sky) | For the Elaina themes: Ashen Wanderer's accent follows the sky, Skyward's message effects follow the server you're in | `.js` | 🖥️ PC |
 | [Owner Crown](owner-crown) | A crown next to the server owner's name, in messages and in the member list | `.js` | 🖥️ PC · 📱 Phone |
-| [Jump To Top](jump-to-top) | A link to the very first message of the channel: header button, `/top`, right click on a channel (PC) or hold any message (phone) | `.js` | 🖥️ PC · 📱 Phone |
+| [First Message](first-message) | Go to the very first message of a channel: right click the channel (PC), hold any message (phone) or `/top` | `.js` | 🖥️ PC · 📱 Phone |
 | [Cancel Friend Request](cancel-friend-request) | Right click someone to cancel the friend request you sent them | `.js` | 🖥️ PC |
 | [Ghosted](ghosted) | A little ghost next to DMs you haven't answered, or that haven't answered you | `.js` | 🖥️ PC · 📱 Phone |
 | [Message Link Embeds](message-link-embeds) | Links to Discord messages show that message under them, like a forward: author, text, picture, files and embeds | `.js` | 🖥️ PC · 📱 Phone |
 | [Duplicate Category](duplicate-category) | Right click a category to copy it with its channels, settings and permissions | `.js` | 🖥️ PC |
 
 On a phone, the right click menus don't exist: Server Roles, Timezones, Message Link Embeds
-and Jump To Top are in the menu you get by holding a message instead.
+and First Message are in the menu you get by holding a message instead.
 
 ### Good to know
 
@@ -32,9 +32,10 @@ and Jump To Top are in the menu you get by holding a message instead.
 - **Owner Crown**: on PC, Sunbird knows which server is open from its message box. On Home, or in a
   channel you can't write in, it can still think you're on the last server until you open a DM or a
   channel you can write in, so the crown can stay there a moment.
-- **Jump To Top**: the link shows as a message only you can see. On PC, a right click on a channel
-  puts it in that channel; on a phone, hold any message of the channel. Both work in channels you
-  can't write in.
+- **First Message** (formerly Jump To Top, renamed since Sunbird 0.9.0 has its own Jump To Top with a
+  header button on PC): on PC, right click a channel and Discord goes straight to its first message; on
+  a phone, hold any message of the channel and tap the link that shows. Both work in channels you
+  can't write in. `/top` works everywhere you can write.
 - **Duplicate Category** needs the Manage Channels permission. Messages are not copied.
 
 ### How Ghosted decides
@@ -73,9 +74,9 @@ also see it next to them in a server's member list. Group DMs never get one.
 
 ![Owner Crown in the member list on a phone](owner-crown/screenshots/phone-members.png)
 
-**Jump To Top**
+**First Message**
 
-![Jump To Top](jump-to-top/screenshots/link.png)
+![First Message](first-message/screenshots/link.png)
 
 **Cancel Friend Request**
 

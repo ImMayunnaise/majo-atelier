@@ -1,8 +1,8 @@
 // @description When someone posts a link to a Discord message, shows that message under it like a forward: who wrote it, its text, its picture, its files and its embeds
-// @version 1.4.2
+// @version 1.4.3
 // @author Mayu
-// @permissions gateway discord http
-// @min-sunbird 0.8.9
+// @permissions gateway discord links
+// @min-sunbird 0.9.0
 
 const settings = phoenix.settings.define({
   max: {
