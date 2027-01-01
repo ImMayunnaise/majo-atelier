@@ -64,7 +64,7 @@ and First Message are in the menu you get by holding a message instead.
   the swatches of the next ones go under the text on PC, and in the left margin on a phone. On a
   phone, more than 3 colors go in a row under the text, and tapping it copies them all.
 - **Clip Upload Mobile**: tap the clip button in the message box, or type `/clip` to add a title, then
-  pick a video. It is sent right away. This is the phone version of Sunbird's own Clip Upload, which
+  press **Choose file** and pick a video. It is sent right away. This is the phone version of Sunbird's own Clip Upload, which
   only works on PC.
   The video has to be an MP4 (H.264 video, AAC audio) of 16 MiB or less, the most the phone's file
   picker hands over, and within your own Discord upload limit.
@@ -113,7 +113,9 @@ also see it next to them in a server's member list. Group DMs never get one.
 
 **First Message**
 
-![First Message](first-message/screenshots/link.png)
+![First Message on PC](first-message/screenshots/pc.png)
+
+<img src="first-message/screenshots/phone.png" width="320" alt="First Message on a phone">
 
 **Cancel Friend Request**
 
@@ -136,6 +138,14 @@ also see it next to them in a server's member list. Group DMs never get one.
 **Duplicate Category**
 
 ![Duplicate Category on PC](duplicate-category/screenshots/menu.png)
+
+**Open In App**
+
+![Open In App on PC](open-in-app/screenshots/menu.png)
+
+**Clip Upload Mobile**
+
+<img src="clip-upload-mobile/screenshots/phone.png" width="320" alt="Clip Upload Mobile on a phone">
 
 ## Install
 
